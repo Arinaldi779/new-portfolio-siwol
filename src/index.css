@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#0a0d17] text-on-surface min-h-screen overflow-x-hidden selection:bg-secondary-container selection:text-on-secondary-container;
+  }
+}
+
+@layer utilities {
+  /* Global Scanline Overlay */
+  body::before {
+      content: " ";
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.04));
+      z-index: 2;
+      background-size: 100% 3px, 4px 100%;
+      pointer-events: none;
+      opacity: 0.2;
+      animation: scanline 10s linear infinite;
+  }
+
+  @keyframes scanline {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 100vh; }
+  }
+
+  /* Anti-gravity floating particles */
+  @keyframes float-particle {
+      0%, 100% { transform: translateY(0) translateX(0); opacity: 0.2; }
+      50% { transform: translateY(-40px) translateX(20px); opacity: 0.8; }
+  }
+  @keyframes float-particle-alt {
+      0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+      50% { transform: translateY(-60px) translateX(-30px); opacity: 0.9; }
+  }
+  .particle-1 { animation: float-particle 8s ease-in-out infinite; }
+  .particle-2 { animation: float-particle-alt 12s ease-in-out infinite; }
+  .particle-3 { animation: float-particle 10s ease-in-out infinite reverse; }
+
+  /* Floating chips animation */
+  @keyframes float-chip {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+  }
+
+  /* Glassmorphism & Anti-gravity panels */
+  .hud-panel {
+      background: rgba(22, 27, 43, 0.25);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px rgba(0, 227, 253, 0.1), inset 0 0 15px rgba(0, 227, 253, 0.05);
+      border: 1px solid rgba(0, 227, 253, 0.3);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .hud-panel:hover {
+      transform: translateY(-8px) rotate(1deg);
+      box-shadow: 0 15px 35px rgba(0, 227, 253, 0.25), inset 0 0 25px rgba(0, 227, 253, 0.15);
+      border-color: rgba(0, 227, 253, 0.7);
+  }
+  
+  .hud-panel-primary {
+       background: rgba(22, 27, 43, 0.3);
+       backdrop-filter: blur(16px);
+       -webkit-backdrop-filter: blur(16px);
+       box-shadow: 0 4px 30px rgba(124, 58, 237, 0.15), inset 0 0 20px rgba(124, 58, 237, 0.1);
+       border: 1px solid rgba(124, 58, 237, 0.4);
+       transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .hud-panel-primary:hover {
+      transform: translateY(-8px) rotate(-1deg);
+      box-shadow: 0 15px 40px rgba(124, 58, 237, 0.35), inset 0 0 30px rgba(124, 58, 237, 0.25);
+      border-color: rgba(124, 58, 237, 0.8);
+  }
+
+  /* Holographic Shimmer */
+  @keyframes shimmer {
+      100% { transform: translateX(100%); }
+  }
+
+  /* Glitch effect on hover for specific elements */
+  .glitch-hover:hover {
+      animation: glitch-skew 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+      color: #bdf4ff;
+      text-shadow: -2px 0 #7c3aed, 2px 0 #00e3fd;
+  }
+
+  @keyframes glitch-skew {
+      0% { transform: skew(0deg); }
+      20% { transform: skew(-10deg); }
+      40% { transform: skew(10deg); }
+      60% { transform: skew(-5deg); }
+      80% { transform: skew(5deg); }
+      100% { transform: skew(0deg); }
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+      background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+      background: rgba(124, 58, 237, 0.5);
+      border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+      background: #00e3fd;
+  }
+
+  .chromatic-aberration {
+      text-shadow: 2px 0 0 rgba(255,0,0,0.5), -2px 0 0 rgba(0,255,255,0.5);
+  }
+  .glitch-text::before, .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--background);
+  }
+  .glitch-text::before {
+      left: 2px;
+      text-shadow: -1px 0 red;
+      clip: rect(44px, 450px, 56px, 0);
+  }
+  .glitch-text::after {
+      left: -2px;
+      text-shadow: -1px 0 blue;
+      clip: rect(44px, 450px, 56px, 0);
+  }
+  
+  /* New Styles for Netrunner Terminal */
+  .cyber-grid {
+      background-image: 
+          linear-gradient(to right, rgba(124, 58, 237, 0.15) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(124, 58, 237, 0.15) 1px, transparent 1px);
+      background-size: 50px 50px;
+      transform: perspective(1000px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+      animation: gridMove 10s linear infinite;
+  }
+  @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 50px; }
+  }
+  
+  .floaty {
+      animation: float 6s ease-in-out infinite;
+  }
+  .floaty-delayed {
+      animation: float 8s ease-in-out infinite reverse;
+  }
+  @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+  }
+
+  .hologram-cube-container {
+      perspective: 800px;
+  }
+  .hologram-cube {
+      width: 160px;
+      height: 160px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spinCube 12s linear infinite;
+  }
+  @keyframes spinCube {
+      0% { transform: rotateX(0deg) rotateY(0deg); }
+      100% { transform: rotateX(360deg) rotateY(360deg); }
+  }
+  .cube-face {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border: 2px solid var(--secondary);
+      background: rgba(0, 227, 253, 0.05);
+      box-shadow: inset 0 0 30px rgba(0, 227, 253, 0.3), 0 0 10px rgba(0, 227, 253, 0.2);
+      backdrop-filter: blur(2px);
+  }
+  .cube-front  { transform: translateZ(80px); }
+  .cube-back   { transform: rotateY(180deg) translateZ(80px); }
+  .cube-right  { transform: rotateY(90deg) translateZ(80px); }
+  .cube-left   { transform: rotateY(-90deg) translateZ(80px); }
+  .cube-top    { transform: rotateX(90deg) translateZ(80px); }
+  .cube-bottom { transform: rotateX(-90deg) translateZ(80px); }
+
+  .neon-border {
+      position: relative;
+  }
+  .neon-border::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: linear-gradient(45deg, var(--secondary), var(--primary-container), var(--tertiary));
+      z-index: -1;
+      filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+  }
+  .neon-border:hover::before {
+      opacity: 1;
+  }
+}
